@@ -4,13 +4,15 @@
 
 from __future__ import annotations
 
-from .profiles.xtl import XTL_XM2216
+from .profiles.xtl import XTL_2407A, XTL_XM2216
 from .types import ModelProfile, XtlRoomCleanCapability
 
 
 MODEL_PROFILES: dict[str, ModelProfile] = {
     # --- xtl (JONR P20 Pro) ------------------------------------------------
     "xtl.vacuum.xm2216": XTL_XM2216,
+    # --- xtl (JONR T5 Pro) -------------------------------------------------
+    "xtl.vacuum.2407a": XTL_2407A,
 
 }
 

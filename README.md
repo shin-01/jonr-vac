@@ -1,14 +1,14 @@
 # JONR Vacuum (jonr_vac)
 
-Unofficial Home Assistant integration for the **JONR P20 Pro** robot vacuum
-(MIoT model `xtl.vacuum.xm2216`). Local MIoT control over LAN, plus the live
-floor-plan map through the Xiaomi/Mi Home cloud.
+Unofficial Home Assistant integration for the **JONR P20 Pro** (`xtl.vacuum.xm2216`)
+and **JONR T5 Pro** (`xtl.vacuum.2407a`) robot vacuums. Local MIoT control over
+LAN, plus the live floor-plan map through the Xiaomi/Mi Home cloud.
 
 **Unofficial — not affiliated with JONR or Xiaomi.** Use at your own risk;
 signing in with your Mi account credentials is required for the map features.
 
 [![Open your Home Assistant instance and open a repository inside the Home
-Assistant Community store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=moriceh&repository=jonr-vac&category=integration)
+Assistant Community store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=shin-01&repository=jonr-vac&category=integration)
 
 ## What it does
 
@@ -47,6 +47,7 @@ Assistant Community store.](https://my.home-assistant.io/badges/hacs_repository.
 | Model | Status |
 |---|---|
 | `xtl.vacuum.xm2216` (JONR P20 Pro) | ✅ shipped profile |
+| `xtl.vacuum.2407a` (JONR T5 Pro) | 🧪 shares the verified MIoT spec (`siid 1/2/16/17`) with `xtl.vacuum.xm2216` |
 
 Every other brand profile (ijai / dreame / viomi / roidmi / xiaomi) was pruned
 from this fork on purpose — if you need them, use the upstream

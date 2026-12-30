@@ -196,3 +196,32 @@ def test_map_obj_name_none_when_out_is_empty(monkeypatch):
     device = _load_xtl(monkeypatch)
 
     assert device.map_obj_name() is None
+
+
+def test_t5_pro_profile_and_actions(monkeypatch):
+    device_mod = load_device_module(monkeypatch)
+    monkeypatch.setattr(device_mod.time, "sleep", lambda s: None)
+    device = device_mod.XtlVacuumDevice("host", "token", "xtl.vacuum.2407a")
+
+    profile = device.profile
+    assert profile.profile_id == "xtl.2407a"
+    assert profile.brand == "xtl"
+    assert profile.max_properties == 10
+    assert isinstance(profile.core, device_mod.XtlCoreCapability)
+    assert isinstance(profile.room_clean, device_mod.XtlRoomCleanCapability)
+    assert isinstance(profile.consumables, device_mod.XtlConsumablesCapability)
+    assert isinstance(profile.map, device_mod.XtlMapCapability)
+    assert (profile.map.get_obj_name.siid, profile.map.get_obj_name.aiid) == (17, 12)
+    assert profile.map.get_obj_name.out_piids == (38,)
+
+    FakeMiotDevice.action_results[(17, 12)] = {
+        "out": [{"did": "-", "piid": 38, "value": "123456/789012/0"}]
+    }
+    assert device.map_obj_name() == "123456/789012/0"
+
+    FakeMiotDevice.instances[-1].calls.clear()
+    device.start()
+    assert _last_calls() == [
+        ("action", 17, 3, []),
+        ("action", 17, 1, [_in(8, 1), _in(34, "[]")]),
+    ]

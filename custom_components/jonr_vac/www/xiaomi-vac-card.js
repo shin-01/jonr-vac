@@ -47,7 +47,7 @@ const MODEL_SHAPE = Object.fromEntries([
   [5, ["dreame.p2041","dreame.p2041o"]],
   [6, ["dreame.p2009","dreame.p2036"]],
   [7, ["dreame.p2157","dreame.p2259","dreame.p1250a"]],
-  [8, ["ijai.v13","ijai.v1","viomi.v24","ijai.v16","xtl.xm2216"]],
+  [8, ["ijai.v13","ijai.v1","viomi.v24","ijai.v16","xtl.xm2216","xtl.2407a"]],
   [9, ["dreame.p1248o"]],
   [10, ["xiaomi.d106gl","xiaomi.c103","xiaomi.b108gl"]],
   [11, ["viomi.v12","xiaomi.ov71gl","viomi.v13","xiaomi.b106bk","xiaomi.d109gl","dreame.r2215","dreame.r2216o","dreame.r2235"]],

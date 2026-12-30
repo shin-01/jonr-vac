@@ -6,6 +6,10 @@ xtl-xm2216:4, cross-checked against the reverse-engineered Mi Home plugin
 siid2/piid2 values, 17.32 consumables JSON shape, message/error codes all
 verified on hardware).
 
+urn:miot-spec-v2:device:vacuum:0000A006:xtl-2407a:2 (JONR T5 Pro) shares the
+exact same siid 1/2/16/17 MIoT spec (properties, actions, events, value-lists,
+and value-ranges) as xtl-xm2216:4 and reuses its capability definitions.
+
 Device quirks encoded here (see XtlCoreCapability docstring):
 - fan/water/mode/count/route properties are read+notify ONLY; every gear
   change is a dedicated action (17.26/27/46/28/50).
@@ -1388,5 +1392,16 @@ XTL_XM2216 = ModelProfile(
     notes=("urn:miot-spec-v2:device:vacuum:0000A006:xtl-xm2216:4",),
     # Entity parity grew the poll to ~40 props; keep each get_properties
     # request well inside the firmware's UDP buffer (~1 KB observed safe).
+    max_properties=10,
+)
+
+XTL_2407A = ModelProfile(
+    profile_id="xtl.2407a",
+    brand="xtl",
+    core=XTL_XM2216_CORE,
+    room_clean=XTL_XM2216_ROOM_CLEAN,
+    consumables=XTL_XM2216_CONSUMABLES,
+    map=XTL_XM2216_MAP,
+    notes=("urn:miot-spec-v2:device:vacuum:0000A006:xtl-2407a:2",),
     max_properties=10,
 )

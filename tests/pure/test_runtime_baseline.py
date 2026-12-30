@@ -25,6 +25,7 @@ def test_is_supported_matches_card_baseline_for_registry():
     ("model", "expected"),
     [
         ("xtl.vacuum.xm2216", True),
+        ("xtl.vacuum.2407a", True),
         ("ijai.vacuum.v17", False),
         ("dreame.vacuum.p2008", False),
         ("viomi.vacuum.v12", False),
@@ -36,8 +37,9 @@ def test_support_gate_known_models(model, expected):
     assert is_supported(model) is expected
 
 
-def test_xtl_profile_meets_card_baseline():
-    profile = get_profile("xtl.vacuum.xm2216")
+@pytest.mark.parametrize("model", ["xtl.vacuum.xm2216", "xtl.vacuum.2407a"])
+def test_xtl_profile_meets_card_baseline(model):
+    profile = get_profile(model)
 
     assert profile is not None
     assert card_baseline_gaps(profile) == ()
@@ -84,9 +86,10 @@ def _load_device_module(monkeypatch: pytest.MonkeyPatch):
     return importlib.import_module("jonr_vac.device")
 
 
-def test_device_locate_uses_core_action(monkeypatch):
+@pytest.mark.parametrize("model", ["xtl.vacuum.xm2216", "xtl.vacuum.2407a"])
+def test_device_locate_uses_core_action(monkeypatch, model):
     device_mod = _load_device_module(monkeypatch)
-    device = device_mod.XtlVacuumDevice("host", "token", "xtl.vacuum.xm2216")
+    device = device_mod.XtlVacuumDevice("host", "token", model)
 
     device.locate()
 
